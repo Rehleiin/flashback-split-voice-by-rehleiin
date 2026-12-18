@@ -1,0 +1,41 @@
+# Flashback Split Audio
+
+Your friend screams "CREEPER!" at full volume, right over the perfect sound of a waterfall – and in your Flashback export, both are baked together forever. Want to turn the screaming down? Too bad. Want to cut your own mumbling? Also too bad.
+
+**Flashback Split Audio** fixes that: when you export a replay, the Simple Voice Chat voices land in their own audio files next to the video – just like separate tracks in OBS.
+
+## What you get
+Next to `my-video.mp4`:
+- `my-video_voice_me.wav` – only your voice
+- `my-video_voice_others.wav` – everyone else
+
+Drop them into CapCut, DaVinci Resolve, Premiere or any other editor at 0:00 – they start and end exactly with the video.
+
+## Features
+- Your voice and everyone else's on separate tracks (or all in one, if you prefer)
+- Voices are removed from the video automatically, so you don't get them twice
+- Full volume, no distance fade – perfect for mixing
+- Settings via Mod Menu (English & German)
+
+## Settings (Mod Menu)
+| Option | Default |
+|---|---|
+| Export voice tracks | On |
+| Own voice on its own track | On |
+| Remove voice from video | On |
+
+Stored in `config/flashback-split-audio.properties`.
+
+## How to use
+1. Record with Flashback and Simple Voice Chat as usual
+2. In the export window, tick **Record Audio**
+3. Export – the WAV files appear next to the video
+
+## Requirements
+- Minecraft 26.3, Fabric Loader 0.20+
+- [Flashback](https://modrinth.com/mod/flashback)
+- [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) (for recording voices)
+- Optional: Mod Menu
+
+## License
+MIT

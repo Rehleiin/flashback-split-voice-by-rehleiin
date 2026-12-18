@@ -1,0 +1,8 @@
+{
+  "flashback_split_audio.config.title": "Flashback Split Audio",
+  "flashback_split_audio.config.enabled": "Voice-Spuren exportieren",
+  "flashback_split_audio.config.separate": "Eigene Stimme auf eigener Spur",
+  "flashback_split_audio.config.on": "An",
+  "flashback_split_audio.config.off": "Aus",
+  "flashback_split_audio.config.mute_in_video": "Stimmen aus dem Video entfernen"
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "flashback_split_audio",
+  "version": "${version}",
+  "name": "Flashback Split Audio",
+  "description": "Exports Simple Voice Chat audio from Flashback replays as separate WAV tracks next to the video – your voice and everyone else's, apart from the game sound.",
+  "authors": [
+    "Rehleiin"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "modmenu": [
+      "de.rehleiin.flashbacksplitaudio.ModMenuIntegration"
+    ]
+  },
+  "mixins": [
+    "flashback_split_audio.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "26.3",
+    "flashback": "*"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "voicechat": "*"
+  },
+  "contact": {
+    "sources": "https://github.com/Rehleiin/flashback-split-voice",
+    "issues": "https://github.com/Rehleiin/flashback-split-voice/issues"
+  }
+}
