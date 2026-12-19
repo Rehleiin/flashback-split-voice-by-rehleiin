@@ -25,6 +25,7 @@ Drop them into CapCut, DaVinci Resolve, Premiere or any other editor at 0:00 –
 | Own voice on its own track | On |
 | Remove voice from video | On |
 | Directional voices (others) | Off |
+| Directional voices (others) | Off |
 
 Stored in `config/flashback-split-audio.properties`.
 
