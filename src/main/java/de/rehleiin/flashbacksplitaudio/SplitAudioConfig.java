@@ -13,16 +13,19 @@ public final class SplitAudioConfig {
     private static boolean enabled = true;
     private static boolean separateMe = true;
     private static boolean muteInVideo = true;
+    private static boolean directional = false;
 
     private SplitAudioConfig() {}
 
     public static boolean enabled() { ensure(); return enabled; }
     public static boolean separateMe() { ensure(); return separateMe; }
     public static boolean muteInVideo() { ensure(); return muteInVideo; }
+    public static boolean directional() { ensure(); return directional; }
 
     public static void setEnabled(boolean v) { ensure(); enabled = v; save(); }
     public static void setSeparateMe(boolean v) { ensure(); separateMe = v; save(); }
     public static void setMuteInVideo(boolean v) { ensure(); muteInVideo = v; save(); }
+    public static void setDirectional(boolean v) { ensure(); directional = v; save(); }
 
     private static Path file() {
         return FabricLoader.getInstance().getConfigDir().resolve("flashback-split-audio.properties");
@@ -33,6 +36,7 @@ public final class SplitAudioConfig {
         p.setProperty("enabled", Boolean.toString(enabled));
         p.setProperty("separate_own_voice", Boolean.toString(separateMe));
         p.setProperty("remove_voice_from_video", Boolean.toString(muteInVideo));
+        p.setProperty("directional_voices", Boolean.toString(directional));
         try (Writer w = Files.newBufferedWriter(file())) {
             p.store(w, "Flashback Split Audio");
         } catch (IOException ignored) {}
@@ -52,6 +56,7 @@ public final class SplitAudioConfig {
         enabled = read(p, "enabled");
         separateMe = read(p, "separate_own_voice");
         muteInVideo = read(p, "remove_voice_from_video");
+        directional = "true".equalsIgnoreCase(p.getProperty("directional_voices", "false").trim());
         save();
     }
 }

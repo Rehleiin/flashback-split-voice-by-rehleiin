@@ -15,6 +15,7 @@ Drop them into CapCut, DaVinci Resolve, Premiere or any other editor at 0:00 –
 - Your voice and everyone else's on separate tracks (or all in one, if you prefer)
 - Voices are removed from the video automatically, so you don't get them twice
 - Full volume, no distance fade – perfect for mixing
+- **Optional: directional voices** – other players get quieter with distance and come from the left or right, as heard from each clip's camera (your own voice always stays centered and full)
 - Settings via Mod Menu (English & German)
 
 ## Settings (Mod Menu)
@@ -23,6 +24,7 @@ Drop them into CapCut, DaVinci Resolve, Premiere or any other editor at 0:00 –
 | Export voice tracks | On |
 | Own voice on its own track | On |
 | Remove voice from video | On |
+| Directional voices (others) | Off |
 
 Stored in `config/flashback-split-audio.properties`.
 

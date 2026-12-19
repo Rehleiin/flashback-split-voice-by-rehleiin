@@ -6,7 +6,10 @@ import com.moulberry.flashback.packet.FlashbackVoiceChatSound;
 import com.moulberry.flashback.playback.ReplayServer;
 import java.nio.file.Path;
 import java.util.UUID;
+import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.Entity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -28,8 +31,8 @@ public final class VoiceCapture {
         if (!SplitAudioConfig.enabled() || settings == null || settings.output() == null || !settings.recordAudio()) return;
         output = settings.output();
         timeline = 0;
-        me = new VoiceTrack();
-        others = new VoiceTrack();
+        me = new VoiceTrack(1);
+        others = new VoiceTrack(SplitAudioConfig.directional() ? 2 : 1);
         active = true;
     }
 
@@ -44,8 +47,37 @@ public final class VoiceCapture {
         UUID source = sound.source();
         boolean own = isRecordingPlayer(source);
         VoiceTrack track = (own && SplitAudioConfig.separateMe()) ? me : others;
-        track.add(source, sound.samples(), timeline);
+        float[] gains = (own || !SplitAudioConfig.directional()) ? FULL : directionalGains(sound);
+        track.add(source, sound.samples(), timeline, gains[0], gains[1]);
         return SplitAudioConfig.muteInVideo();
+    }
+
+    private static final float[] FULL = {1f, 1f};
+
+    /** Others as heard from the export camera: quieter with distance, left/right by direction. */
+    private static float[] directionalGains(FlashbackVoiceChatSound sound) {
+        try {
+            Vec3 at;
+            float range;
+            if (sound instanceof FlashbackVoiceChatSound.SoundLocational located) {
+                at = located.position();
+                range = located.distance();
+            } else if (sound instanceof FlashbackVoiceChatSound.SoundEntity entity) {
+                Minecraft mc = Minecraft.getInstance();
+                Player player = mc.level == null ? null : mc.level.getPlayerByUUID(entity.source());
+                if (player == null) return FULL;
+                at = player.getEyePosition();
+                range = entity.distance();
+            } else {
+                return FULL;
+            }
+            Camera camera = Minecraft.getInstance().gameRenderer.mainCamera();
+            Vec3 cam = camera.position();
+            if (at == null || cam == null) return FULL;
+            return Spatial.gains(cam.x, cam.y, cam.z, camera.yRot(), at.x, at.y, at.z, range);
+        } catch (Throwable t) {
+            return FULL;
+        }
     }
 
     private static boolean isRecordingPlayer(UUID source) {

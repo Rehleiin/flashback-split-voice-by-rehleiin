@@ -39,6 +39,11 @@ public class SplitAudioConfigScreen extends Screen {
                 Component.translatable("flashback_split_audio.config.mute_in_video"),
                 (button, value) -> SplitAudioConfig.setMuteInVideo(value)));
 
+        this.addRenderableWidget(CycleButton.booleanBuilder(on, off, SplitAudioConfig.directional())
+            .create(this.width / 2 - 125, this.height / 2 + 28, 250, 20,
+                Component.translatable("flashback_split_audio.config.directional"),
+                (button, value) -> SplitAudioConfig.setDirectional(value)));
+
         this.addRenderableWidget(Button.builder(CommonComponents.GUI_DONE, b -> this.onClose())
             .bounds(this.width / 2 - 100, this.height - 27, 200, 20).build());
     }

@@ -10,35 +10,46 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
-/** A mono 48 kHz track that speakers are mixed into. */
+/** A 48 kHz track (mono or stereo) that speakers are mixed into. */
 final class VoiceTrack {
     static final int SAMPLE_RATE = 48000;
     /** Packets that arrive up to this late are joined seamlessly instead of leaving a gap. */
     private static final long JOIN_TOLERANCE = SAMPLE_RATE * 3 / 10;
 
-    private int[] mix = new int[SAMPLE_RATE * 60];
+    private final int channels;
+    private float[] mix;
     private long length;
     private final Map<UUID, Long> speakerEnd = new HashMap<>();
 
+    VoiceTrack(int channels) {
+        this.channels = channels;
+        this.mix = new float[SAMPLE_RATE * 60 * channels];
+    }
+
     boolean isEmpty() { return length == 0; }
 
-    void add(UUID speaker, short[] samples, long timelinePos) {
+    void add(UUID speaker, short[] samples, long timelinePos, float leftGain, float rightGain) {
         if (samples == null || samples.length == 0) return;
         Long end = speakerEnd.get(speaker);
-        long start;
-        if (end == null || end < timelinePos - JOIN_TOLERANCE) {
-            start = timelinePos;
-        } else {
-            start = end;
-        }
+        long start = (end == null || end < timelinePos - JOIN_TOLERANCE) ? timelinePos : end;
+        if (start < 0) start = 0;
         ensure(start + samples.length);
-        int s = (int) start;
-        for (int i = 0; i < samples.length; i++) mix[s + i] += samples[i];
+        int base = (int) (start * channels);
+        if (channels == 1) {
+            float g = Math.max(leftGain, rightGain);
+            for (int i = 0; i < samples.length; i++) mix[base + i] += samples[i] * g;
+        } else {
+            for (int i = 0; i < samples.length; i++) {
+                mix[base + i * 2] += samples[i] * leftGain;
+                mix[base + i * 2 + 1] += samples[i] * rightGain;
+            }
+        }
         speakerEnd.put(speaker, start + samples.length);
         length = Math.max(length, start + samples.length);
     }
 
-    private void ensure(long needed) {
+    private void ensure(long frames) {
+        long needed = frames * channels;
         if (needed > Integer.MAX_VALUE - 8) throw new IllegalStateException("Voice track too long");
         if (needed <= mix.length) return;
         int size = mix.length;
@@ -46,25 +57,26 @@ final class VoiceTrack {
         mix = Arrays.copyOf(mix, size);
     }
 
-    void write(Path file, long totalSamples) throws IOException {
-        long frames = Math.max(length, totalSamples);
+    void write(Path file, long totalFrames) throws IOException {
+        long frames = Math.max(length, totalFrames);
         ensure(frames);
-        long dataBytes = frames * 2;
+        long dataBytes = frames * channels * 2;
         try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(file), 1 << 16)) {
             out.write(new byte[]{'R', 'I', 'F', 'F'});
             le32(out, 36 + dataBytes);
             out.write(new byte[]{'W', 'A', 'V', 'E', 'f', 'm', 't', ' '});
             le32(out, 16);
             le16(out, 1);
-            le16(out, 1);
+            le16(out, channels);
             le32(out, SAMPLE_RATE);
-            le32(out, SAMPLE_RATE * 2L);
-            le16(out, 2);
+            le32(out, (long) SAMPLE_RATE * channels * 2);
+            le16(out, channels * 2);
             le16(out, 16);
             out.write(new byte[]{'d', 'a', 't', 'a'});
             le32(out, dataBytes);
-            for (long i = 0; i < frames; i++) {
-                int v = mix[(int) i];
+            long count = frames * channels;
+            for (long i = 0; i < count; i++) {
+                int v = Math.round(mix[(int) i]);
                 if (v > Short.MAX_VALUE) v = Short.MAX_VALUE;
                 if (v < Short.MIN_VALUE) v = Short.MIN_VALUE;
                 out.write(v & 0xFF);
