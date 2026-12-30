@@ -46,7 +46,7 @@ Stored in `config/flashback-split-audio.properties`.
 - A track without any sound is not saved.
 
 ## Requirements
-- Minecraft 26.3, Fabric Loader 0.20+
+- Minecraft 26.4, Fabric Loader 0.20+
 - [Flashback](https://modrinth.com/mod/flashback)
 - [Simple Voice Chat](https://modrinth.com/plugin/simple-voice-chat) (only needed for the voice tracks)
 - Optional: Mod Menu
