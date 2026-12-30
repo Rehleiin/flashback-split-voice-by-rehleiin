@@ -93,19 +93,23 @@ public final class VoiceCapture {
         }
     }
 
+    /** my-video.mp4 becomes my-video_suffix.wav in the same folder. */
+    static Path beside(Path output, String suffix) {
+        String name = output.getFileName().toString();
+        int dot = name.lastIndexOf('.');
+        String base = dot > 0 ? name.substring(0, dot) : name;
+        return output.toAbsolutePath().getParent().resolve(base + suffix + ".wav");
+    }
+
     public static synchronized void finish() {
         if (!active) return;
         active = false;
         try {
-            String name = output.getFileName().toString();
-            int dot = name.lastIndexOf('.');
-            String base = dot > 0 ? name.substring(0, dot) : name;
-            Path folder = output.toAbsolutePath().getParent();
             if (SplitAudioConfig.separateMe()) {
-                if (!me.isEmpty()) me.write(folder.resolve(base + "_voice_me.wav"), timeline);
-                if (!others.isEmpty()) others.write(folder.resolve(base + "_voice_others.wav"), timeline);
+                if (!me.isEmpty()) me.write(beside(output, "_voice_me"), timeline);
+                if (!others.isEmpty()) others.write(beside(output, "_voice_others"), timeline);
             } else if (!others.isEmpty()) {
-                others.write(folder.resolve(base + "_voice.wav"), timeline);
+                others.write(beside(output, "_voice"), timeline);
             }
         } catch (Throwable t) {
             LOGGER.error("Could not write voice tracks", t);

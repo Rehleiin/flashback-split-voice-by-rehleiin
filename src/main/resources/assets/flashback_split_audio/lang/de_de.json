@@ -5,5 +5,8 @@
   "flashback_split_audio.config.on": "An",
   "flashback_split_audio.config.off": "Aus",
   "flashback_split_audio.config.mute_in_video": "Stimmen aus dem Video entfernen",
-  "flashback_split_audio.config.directional": "Räumliche Stimmen (andere)"
+  "flashback_split_audio.config.directional": "Räumliche Stimmen (andere)",
+  "flashback_split_audio.config.music": "Musik auf eigener Spur",
+  "flashback_split_audio.config.ambience": "Atmosphäre auf eigener Spur",
+  "flashback_split_audio.config.mute_stems_in_video": "Musik & Atmosphäre aus dem Video entfernen"
 }

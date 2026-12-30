@@ -3,6 +3,7 @@
   "minVersion": "0.8",
   "package": "de.rehleiin.flashbacksplitaudio.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["ExportJobMixin", "VoicePlaybackMixin"],
+  "client": ["ExportJobMixin", "VoicePlaybackMixin", "LibraryMixin", "ChannelMixin", "ChannelAccessMixin",
+    "ChannelHandleMixin", "SoundBufferMixin", "SoundEngineMixin", "TimelineAudioMixin"],
   "injectors": { "defaultRequire": 1 }
 }

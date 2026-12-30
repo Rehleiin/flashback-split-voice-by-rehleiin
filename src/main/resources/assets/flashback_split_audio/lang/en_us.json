@@ -5,5 +5,8 @@
   "flashback_split_audio.config.on": "On",
   "flashback_split_audio.config.off": "Off",
   "flashback_split_audio.config.mute_in_video": "Remove voice from video",
-  "flashback_split_audio.config.directional": "Directional voices (others)"
+  "flashback_split_audio.config.directional": "Directional voices (others)",
+  "flashback_split_audio.config.music": "Music on its own track",
+  "flashback_split_audio.config.ambience": "Ambience on its own track",
+  "flashback_split_audio.config.mute_stems_in_video": "Remove music & ambience from video"
 }
